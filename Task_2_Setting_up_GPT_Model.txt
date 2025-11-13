@@ -1,0 +1,578 @@
+udaya@udaya-OptiPlex-3040:~/Desktop$ sudo apt install git-lfs
+git lfs install
+[sudo: authenticate] Password: 
+Installing:                     
+  git-lfs
+
+Summary:
+  Upgrading: 0, Installing: 1, Removing: 0, Not Upgrading: 0
+  Download size: 4,065 kB
+  Space needed: 12.2 MB / 47.0 GB available
+
+Get:1 http://archive.ubuntu.com/ubuntu questing/universe amd64 git-lfs amd64 3.6.1-1 [4,065 kB]
+Fetched 4,065 kB in 6s (690 kB/s)    
+Selecting previously unselected package git-lfs.
+(Reading database ... 151882 files and directories currently installed.)
+Preparing to unpack .../git-lfs_3.6.1-1_amd64.deb ...
+Unpacking git-lfs (3.6.1-1) ...
+Setting up git-lfs (3.6.1-1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Git LFS initialized.
+
+udaya@udaya-OptiPlex-3040:~/Desktop$ cd ~/llama.cpp
+git clone https://huggingface.co/openai-community/gpt2-medium
+Cloning into 'gpt2-medium'...
+remote: Enumerating objects: 76, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 76 (delta 0), reused 0 (delta 0), pack-reused 73 (from 1)
+Unpacking objects: 100% (76/76), 1.65 MiB | 576.00 KiB/s, done.
+Filtering content: 100% (8/8), 11.63 GiB | 674.00 KiB/s, done.
+udaya@udaya-OptiPlex-3040:~/llama.cpp$ cd ~/llama.cpp/gpt2-medium
+ls -lh
+total 7.1G
+-rw-rw-r-- 1 udaya udaya   12K Nov  2 07:23 README.md
+-rw-rw-r-- 1 udaya udaya   718 Nov  2 07:23 config.json
+-rw-rw-r-- 1 udaya udaya  1.4G Nov  2 10:04 flax_model.msgpack
+-rw-rw-r-- 1 udaya udaya   124 Nov  2 07:23 generation_config.json
+-rw-rw-r-- 1 udaya udaya   165 Nov  2 07:23 generation_config_for_text_generation.json
+-rw-rw-r-- 1 udaya udaya  446K Nov  2 07:23 merges.txt
+-rw-rw-r-- 1 udaya udaya  1.5G Nov  2 10:26 model.safetensors
+drwxrwxr-x 2 udaya udaya  4.0K Nov  2 11:42 onnx
+-rw-rw-r-- 1 udaya udaya  1.5G Nov  2 12:24 pytorch_model.bin
+-rw-rw-r-- 1 udaya udaya  1.7G Nov  2 10:40 rust_model.ot
+-rw-rw-r-- 1 udaya udaya  1.4G Nov  2 11:20 tf_model.h5
+-rw-rw-r-- 1 udaya udaya  1.3M Nov  2 07:23 tokenizer.json
+-rw-rw-r-- 1 udaya udaya    26 Nov  2 07:23 tokenizer_config.json
+-rw-rw-r-- 1 udaya udaya 1018K Nov  2 07:23 vocab.json
+udaya@udaya-OptiPlex-3040:~/llama.cpp/gpt2-medium$  
+
+udaya@udaya-OptiPlex-3040:~/llama.cpp$ cd ..
+udaya@udaya-OptiPlex-3040:~$ ls
+Desktop  Documents  Downloads  Music  Pictures  Public  Templates  Videos  llama.cpp  snap
+udaya@udaya-OptiPlex-3040:~$ # Install the venv package (if not already)
+sudo apt install python3-venv -y
+[sudo: authenticate] Password: 
+Installing:                     
+  python3-venv
+
+Installing dependencies:
+  python3-pip-whl  python3-setuptools-whl  python3.13-venv
+
+Summary:
+  Upgrading: 0, Installing: 4, Removing: 0, Not Upgrading: 0
+  Download size: 2,610 kB
+  Space needed: 2,958 kB / 21.9 GB available
+
+Get:1 http://archive.ubuntu.com/ubuntu questing/universe amd64 python3-pip-whl all 25.1.1+dfsg-1ubuntu2 [1,430 kB]
+Get:2 http://archive.ubuntu.com/ubuntu questing/universe amd64 python3-setuptools-whl all 78.1.1-0.1 [1,174 kB]
+Get:3 http://archive.ubuntu.com/ubuntu questing/universe amd64 python3.13-venv amd64 3.13.7-1 [5,358 B]
+Get:4 http://archive.ubuntu.com/ubuntu questing/universe amd64 python3-venv amd64 3.13.7-1 [1,028 B]
+Fetched 2,610 kB in 6s (448 kB/s)        
+Selecting previously unselected package python3-pip-whl.
+(Reading database ... 153152 files and directories currently installed.)
+Preparing to unpack .../python3-pip-whl_25.1.1+dfsg-1ubuntu2_all.deb ...
+Unpacking python3-pip-whl (25.1.1+dfsg-1ubuntu2) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../python3-setuptools-whl_78.1.1-0.1_all.deb ...
+Unpacking python3-setuptools-whl (78.1.1-0.1) ...
+Selecting previously unselected package python3.13-venv.
+Preparing to unpack .../python3.13-venv_3.13.7-1_amd64.deb ...
+Unpacking python3.13-venv (3.13.7-1) ...
+Selecting previously unselected package python3-venv.
+Preparing to unpack .../python3-venv_3.13.7-1_amd64.deb ...
+Unpacking python3-venv (3.13.7-1) ...
+Setting up python3-setuptools-whl (78.1.1-0.1) ...
+Setting up python3-pip-whl (25.1.1+dfsg-1ubuntu2) ...
+Setting up python3.13-venv (3.13.7-1) ...
+Setting up python3-venv (3.13.7-1) ...
+udaya@udaya-OptiPlex-3040:~$ ls
+Desktop  Documents  Downloads  Music  Pictures  Public  Templates  Videos  llama.cpp  snap
+udaya@udaya-OptiPlex-3040:~$ # Create a virtual environment inside llama.cpp
+cd ~/llama.cpp
+python3 -m venv venv
+udaya@udaya-OptiPlex-3040:~/llama.cpp$ # Activate the environment
+source venv/bin/activate
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ # Now install packages inside this isolated env
+pip install torch transformers gguf numpy
+Collecting torch
+  Downloading torch-2.9.0-cp313-cp313-manylinux_2_28_x86_64.whl.metadata (30 kB)
+Collecting transformers
+  Downloading transformers-4.57.1-py3-none-any.whl.metadata (43 kB)
+Collecting gguf
+  Downloading gguf-0.17.1-py3-none-any.whl.metadata (4.3 kB)
+Collecting numpy
+  Downloading numpy-2.3.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting filelock (from torch)
+  Downloading filelock-3.20.0-py3-none-any.whl.metadata (2.1 kB)
+Collecting typing-extensions>=4.10.0 (from torch)
+  Downloading typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools (from torch)
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.5-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from torch)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch)
+  Downloading fsspec-2025.10.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from torch)
+  Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-runtime-cu12==12.8.90 (from torch)
+  Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-cupti-cu12==12.8.90 (from torch)
+  Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch)
+  Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cublas-cu12==12.8.4.1 (from torch)
+  Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufft-cu12==11.3.3.83 (from torch)
+  Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-curand-cu12==10.3.9.90 (from torch)
+  Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cusolver-cu12==11.7.3.90 (from torch)
+  Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse-cu12==12.5.8.93 (from torch)
+  Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparselt-cu12==0.7.1 (from torch)
+  Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl.metadata (7.0 kB)
+Collecting nvidia-nccl-cu12==2.27.5 (from torch)
+  Downloading nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+Collecting nvidia-nvshmem-cu12==3.3.20 (from torch)
+  Downloading nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvtx-cu12==12.8.90 (from torch)
+  Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink-cu12==12.8.93 (from torch)
+  Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufile-cu12==1.13.1.3 (from torch)
+  Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.5.0 (from torch)
+  Downloading triton-3.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting huggingface-hub<1.0,>=0.34.0 (from transformers)
+  Downloading huggingface_hub-0.36.0-py3-none-any.whl.metadata (14 kB)
+Collecting packaging>=20.0 (from transformers)
+  Downloading packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting pyyaml>=5.1 (from transformers)
+  Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting regex!=2019.12.17 (from transformers)
+  Downloading regex-2025.10.23-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Collecting requests (from transformers)
+  Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers)
+  Downloading tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+Collecting safetensors>=0.4.3 (from transformers)
+  Downloading safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting tqdm>=4.27 (from transformers)
+  Downloading tqdm-4.67.1-py3-none-any.whl.metadata (57 kB)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub<1.0,>=0.34.0->transformers)
+  Downloading hf_xet-1.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch)
+  Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests->transformers)
+  Downloading charset_normalizer-3.4.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (37 kB)
+Collecting idna<4,>=2.5 (from requests->transformers)
+  Downloading idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+Collecting urllib3<3,>=1.21.1 (from requests->transformers)
+  Downloading urllib3-2.5.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting certifi>=2017.4.17 (from requests->transformers)
+  Downloading certifi-2025.10.5-py3-none-any.whl.metadata (2.5 kB)
+Downloading torch-2.9.0-cp313-cp313-manylinux_2_28_x86_64.whl (899.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 899.8/899.8 MB 1.3 MB/s eta 0:00:00
+Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 594.3/594.3 MB 943.1 kB/s eta 0:00:00
+Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 1.0 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 1.2 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 416.1 kB/s eta 0:00:00
+Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 706.8/706.8 MB 1.8 MB/s eta 0:00:00
+Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 2.0 MB/s eta 0:00:00
+Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.9 MB/s eta 0:00:00
+Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 2.0 MB/s eta 0:00:00
+Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 267.5/267.5 MB 1.8 MB/s eta 0:00:00
+Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (288.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 MB 1.0 MB/s eta 0:00:00
+Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 1.4 MB/s eta 0:00:00
+Downloading nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.3/322.3 MB 1.3 MB/s eta 0:00:00
+Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 1.2 MB/s eta 0:00:00
+Downloading nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (124.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.7/124.7 MB 1.7 MB/s eta 0:00:00
+Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+Downloading triton-3.5.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (170.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.5/170.5 MB 1.3 MB/s eta 0:00:00
+Downloading transformers-4.57.1-py3-none-any.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 1.2 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.0-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.1/566.1 kB 1.4 MB/s eta 0:00:00
+Downloading hf_xet-1.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 1.5 MB/s eta 0:00:00
+Downloading tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 1.2 MB/s eta 0:00:00
+Downloading gguf-0.17.1-py3-none-any.whl (96 kB)
+Downloading numpy-2.3.4-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 1.2 MB/s eta 0:00:00
+Downloading fsspec-2025.10.0-py3-none-any.whl (200 kB)
+Downloading networkx-3.5-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.3 MB/s eta 0:00:00
+Downloading packaging-25.0-py3-none-any.whl (66 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (801 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 801.6/801.6 kB 1.2 MB/s eta 0:00:00
+Downloading regex-2025.10.23-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (803 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 803.4/803.4 kB 848.9 kB/s eta 0:00:00
+Downloading safetensors-0.6.2-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (485 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 1.3 MB/s eta 0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.3 MB/s eta 0:00:00
+Downloading tqdm-4.67.1-py3-none-any.whl (78 kB)
+Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+Downloading filelock-3.20.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+Downloading charset_normalizer-3.4.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (153 kB)
+Downloading idna-3.11-py3-none-any.whl (71 kB)
+Downloading urllib3-2.5.0-py3-none-any.whl (129 kB)
+Downloading certifi-2025.10.5-py3-none-any.whl (163 kB)
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.3 MB/s eta 0:00:00
+Installing collected packages: nvidia-cusparselt-cu12, mpmath, urllib3, typing-extensions, triton, tqdm, sympy, setuptools, safetensors, regex, pyyaml, packaging, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, idna, hf-xet, fsspec, filelock, charset_normalizer, certifi, requests, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, gguf, nvidia-cusolver-cu12, huggingface-hub, torch, tokenizers, transformers
+Successfully installed MarkupSafe-3.0.3 certifi-2025.10.5 charset_normalizer-3.4.4 filelock-3.20.0 fsspec-2025.10.0 gguf-0.17.1 hf-xet-1.2.0 huggingface-hub-0.36.0 idna-3.11 jinja2-3.1.6 mpmath-1.3.0 networkx-3.5 numpy-2.3.4 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.5 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvshmem-cu12-3.3.20 nvidia-nvtx-cu12-12.8.90 packaging-25.0 pyyaml-6.0.3 regex-2025.10.23 requests-2.32.5 safetensors-0.6.2 setuptools-80.9.0 sympy-1.14.0 tokenizers-0.22.1 torch-2.9.0 tqdm-4.67.1 transformers-4.57.1 triton-3.5.0 typing-extensions-4.15.0 urllib3-2.5.0
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ 
+
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ cd ~/llama.cpp
+python3 convert_hf_to_gguf.py ./gpt2-medium --outfile gpt2-medium.gguf
+INFO:hf-to-gguf:Loading model: gpt2-medium
+INFO:hf-to-gguf:Model architecture: GPT2LMHeadModel
+INFO:hf-to-gguf:gguf: indexing model part 'model.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:blk.0.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.0.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.0.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.0.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.0.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.0.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.0.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.0.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.0.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.0.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.0.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.0.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.1.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.1.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.1.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.1.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.1.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.1.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.1.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.1.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.1.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.1.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.1.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.1.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.10.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.10.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.10.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.10.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.10.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.10.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.10.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.10.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.10.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.10.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.10.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.10.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.11.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.11.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.11.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.11.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.11.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.11.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.11.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.11.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.11.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.11.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.11.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.11.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.12.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.12.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.12.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.12.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.12.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.12.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.12.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.12.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.12.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.12.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.12.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.12.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.13.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.13.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.13.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.13.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.13.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.13.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.13.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.13.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.13.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.13.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.13.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.13.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.14.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.14.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.14.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.14.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.14.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.14.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.14.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.14.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.14.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.14.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.14.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.14.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.15.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.15.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.15.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.15.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.15.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.15.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.15.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.15.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.15.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.15.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.15.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.15.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.16.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.16.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.16.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.16.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.16.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.16.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.16.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.16.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.16.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.16.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.16.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.16.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.17.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.17.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.17.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.17.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.17.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.17.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.17.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.17.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.17.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.17.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.17.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.17.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.18.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.18.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.18.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.18.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.18.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.18.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.18.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.18.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.18.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.18.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.18.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.18.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.19.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.19.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.19.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.19.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.19.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.19.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.19.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.19.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.19.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.19.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.19.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.19.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.2.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.2.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.2.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.2.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.2.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.2.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.2.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.2.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.2.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.2.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.2.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.2.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.20.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.20.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.20.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.20.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.20.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.20.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.20.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.20.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.20.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.20.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.20.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.20.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.21.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.21.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.21.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.21.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.21.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.21.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.21.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.21.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.21.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.21.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.21.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.21.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.22.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.22.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.22.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.22.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.22.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.22.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.22.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.22.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.22.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.22.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.22.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.22.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.23.attn_qkv.bias,      torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.23.attn_qkv.weight,    torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.23.attn_output.bias,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.23.attn_output.weight, torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.23.attn_norm.bias,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.23.attn_norm.weight,   torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.23.ffn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.23.ffn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.23.ffn_up.bias,        torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.23.ffn_up.weight,      torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.23.ffn_down.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.23.ffn_down.weight,    torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.3.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.3.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.3.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.3.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.3.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.3.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.3.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.3.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.3.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.3.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.3.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.3.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.4.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.4.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.4.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.4.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.4.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.4.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.4.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.4.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.4.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.4.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.4.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.4.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.5.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.5.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.5.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.5.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.5.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.5.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.5.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.5.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.5.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.5.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.5.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.5.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.6.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.6.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.6.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.6.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.6.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.6.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.6.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.6.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.6.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.6.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.6.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.6.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.7.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.7.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.7.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.7.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.7.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.7.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.7.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.7.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.7.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.7.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.7.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.7.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.8.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.8.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.8.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.8.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.8.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.8.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.8.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.8.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.8.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.8.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.8.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.8.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:blk.9.attn_qkv.bias,       torch.float32 --> F32, shape = {3072}
+INFO:hf-to-gguf:blk.9.attn_qkv.weight,     torch.float32 --> F16, shape = {1024, 3072}
+INFO:hf-to-gguf:blk.9.attn_output.bias,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.9.attn_output.weight,  torch.float32 --> F16, shape = {1024, 1024}
+INFO:hf-to-gguf:blk.9.attn_norm.bias,      torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.9.attn_norm.weight,    torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.9.ffn_norm.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.9.ffn_norm.weight,     torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.9.ffn_up.bias,         torch.float32 --> F32, shape = {4096}
+INFO:hf-to-gguf:blk.9.ffn_up.weight,       torch.float32 --> F16, shape = {1024, 4096}
+INFO:hf-to-gguf:blk.9.ffn_down.bias,       torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:blk.9.ffn_down.weight,     torch.float32 --> F16, shape = {4096, 1024}
+INFO:hf-to-gguf:output_norm.bias,          torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:output_norm.weight,        torch.float32 --> F32, shape = {1024}
+INFO:hf-to-gguf:position_embd.weight,      torch.float32 --> F32, shape = {1024, 1024}
+INFO:hf-to-gguf:token_embd.weight,         torch.float32 --> F16, shape = {1024, 50257}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+INFO:gguf.vocab:Adding 50000 merge(s).
+INFO:gguf.vocab:Setting special token type bos to 50256
+INFO:gguf.vocab:Setting special token type eos to 50256
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:gpt2-medium.gguf: n_tensors = 292, total_size = 712.4M
+Writing: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 712M/712M [00:17<00:00, 39.7Mbyte/s]
+INFO:hf-to-gguf:Model successfully exported to gpt2-medium.gguf
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ 
+
+
+
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | CPU        |       4 |           tg256 |         24.10 ± 1.12 |
+
+build: e4a71599e (6917)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ 
+

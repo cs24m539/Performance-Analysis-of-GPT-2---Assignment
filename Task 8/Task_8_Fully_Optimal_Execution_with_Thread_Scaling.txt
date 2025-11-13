@@ -1,0 +1,967 @@
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ # Build MKL version
+source /opt/intel/oneapi/setvars.sh
+rm -rf build
+cmake -B build -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=Intel10_64lp \
+  -DCMAKE_C_COMPILER=icx -DCMAKE_CXX_COMPILER=icpx -DGGML_NATIVE=ON
+cmake --build build --config Release
+ 
+:: WARNING: setvars.sh has already been run. Skipping re-execution.
+   To force a re-execution of setvars.sh, use the '--force' option.
+   Using '--force' can result in excessive use of your environment variables.
+  
+usage: source setvars.sh [--force] [--config=file] [--help] [...]
+  --force        Force setvars.sh to re-run, doing so may overload environment.
+  --config=file  Customize env vars using a setvars.sh configuration file.
+  --help         Display this help message and exit.
+  ...            Additional args are passed to individual env/vars.sh scripts
+                 and should follow this script's arguments.
+  
+  Some POSIX shells do not accept command-line options. In that case, you can pass
+  command-line options via the SETVARS_ARGS environment variable. For example:
+  
+  $ SETVARS_ARGS="--config=config.txt" ; export SETVARS_ARGS
+  $ . path/to/setvars.sh
+  
+  The SETVARS_ARGS environment variable is cleared on exiting setvars.sh.
+  
+The oneAPI toolkits no longer support 32-bit libraries, starting with the 2025.0 toolkit release. See the oneAPI release notes for more details.
+  
+-- The C compiler identification is IntelLLVM 2025.3.0
+-- The CXX compiler identification is IntelLLVM 2025.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /opt/intel/oneapi/compiler/2025.3/bin/icx - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/intel/oneapi/compiler/2025.3/bin/icpx - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMAKE_BUILD_TYPE=Release
+-- Found Git: /usr/bin/git (found version "2.51.0")
+-- The ASM compiler identification is IntelLLVM
+-- Found assembler: /opt/intel/oneapi/compiler/2025.3/bin/icx
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- Found OpenMP_C: -fiopenmp (found version "5.1")
+-- Found OpenMP_CXX: -fiopenmp (found version "5.1")
+-- Found OpenMP: TRUE (found version "5.1")
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- Looking for sgemm_
+-- Looking for sgemm_ - found
+-- Found BLAS: /opt/intel/oneapi/mkl/2025.3/lib/libmkl_intel_lp64.so;/opt/intel/oneapi/mkl/2025.3/lib/libmkl_intel_thread.so;/opt/intel/oneapi/mkl/2025.3/lib/libmkl_core.so;/opt/intel/oneapi/compiler/2025.3/lib/libiomp5.so;-lm;-ldl
+-- BLAS found, Libraries: /opt/intel/oneapi/mkl/2025.3/lib/libmkl_intel_lp64.so;/opt/intel/oneapi/mkl/2025.3/lib/libmkl_intel_thread.so;/opt/intel/oneapi/mkl/2025.3/lib/libmkl_core.so;/opt/intel/oneapi/compiler/2025.3/lib/libiomp5.so;-lm;-ldl
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'mkl-sdl'
+--   Found mkl-sdl, version 2025.3
+-- BLAS found, Includes: /opt/intel/oneapi/mkl/2025.3/lib/pkgconfig/../../include
+-- Including BLAS backend
+-- ggml version: 0.9.4
+-- ggml commit:  aa374175c
+-- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found version "8.14.1")
+-- Configuring done (3.0s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/udaya/llama.cpp/build
+[  1%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[  1%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[  1%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[  2%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[  2%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[  2%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[  2%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[  3%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[  3%] Linking CXX shared library ../../bin/libggml-base.so
+[  3%] Built target ggml-base
+[  3%] Building CXX object ggml/src/ggml-blas/CMakeFiles/ggml-blas.dir/ggml-blas.cpp.o
+[  4%] Linking CXX shared library ../../../bin/libggml-blas.so
+[  4%] Built target ggml-blas
+[  4%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[  4%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[  5%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[  5%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[  5%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[  6%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[  6%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[  6%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[  6%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[  7%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[  7%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[  7%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[  8%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+[  8%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+[  8%] Linking CXX shared library ../../bin/libggml-cpu.so
+[  8%] Built target ggml-cpu
+[  8%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+[  8%] Linking CXX shared library ../../bin/libggml.so
+[  8%] Built target ggml
+[  8%] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+[  9%] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+[  9%] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+[  9%] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+[ 10%] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+[ 11%] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+[ 11%] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+[ 11%] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+[ 12%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+[ 14%] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/llama.dir/llama-sampling.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+[ 15%] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+[ 16%] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+[ 16%] Building CXX object src/CMakeFiles/llama.dir/models/apertus.cpp.o
+[ 16%] Building CXX object src/CMakeFiles/llama.dir/models/arcee.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/llama.dir/models/arctic.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/llama.dir/models/arwkv7.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/llama.dir/models/baichuan.cpp.o
+[ 17%] Building CXX object src/CMakeFiles/llama.dir/models/bailingmoe.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/llama.dir/models/bailingmoe2.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/llama.dir/models/bert.cpp.o
+[ 18%] Building CXX object src/CMakeFiles/llama.dir/models/bitnet.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/llama.dir/models/bloom.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/llama.dir/models/chameleon.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/llama.dir/models/chatglm.cpp.o
+[ 19%] Building CXX object src/CMakeFiles/llama.dir/models/codeshell.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/llama.dir/models/cogvlm.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/llama.dir/models/cohere2-iswa.cpp.o
+[ 20%] Building CXX object src/CMakeFiles/llama.dir/models/command-r.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/llama.dir/models/dbrx.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/llama.dir/models/deci.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/llama.dir/models/deepseek.cpp.o
+[ 21%] Building CXX object src/CMakeFiles/llama.dir/models/deepseek2.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/llama.dir/models/dots1.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/llama.dir/models/dream.cpp.o
+[ 22%] Building CXX object src/CMakeFiles/llama.dir/models/ernie4-5-moe.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/llama.dir/models/ernie4-5.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/llama.dir/models/exaone.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/llama.dir/models/exaone4.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/llama.dir/models/falcon-h1.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/llama.dir/models/falcon.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/llama.dir/models/gemma-embedding.cpp.o
+[ 24%] Building CXX object src/CMakeFiles/llama.dir/models/gemma.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/models/gemma2-iswa.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/models/gemma3-iswa.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/models/gemma3n-iswa.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/llama.dir/models/glm4-moe.cpp.o
+[ 26%] Building CXX object src/CMakeFiles/llama.dir/models/glm4.cpp.o
+[ 26%] Building CXX object src/CMakeFiles/llama.dir/models/gpt2.cpp.o
+[ 26%] Building CXX object src/CMakeFiles/llama.dir/models/gptneox.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/llama.dir/models/granite-hybrid.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/llama.dir/models/granite.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/llama.dir/models/grok.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/llama.dir/models/grovemoe.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/models/hunyuan-dense.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/models/hunyuan-moe.cpp.o
+[ 28%] Building CXX object src/CMakeFiles/llama.dir/models/internlm2.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/llama.dir/models/jais.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/llama.dir/models/jamba.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/llama.dir/models/lfm2.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/llama.dir/models/llada-moe.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/llama.dir/models/llada.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/llama.dir/models/llama-iswa.cpp.o
+[ 30%] Building CXX object src/CMakeFiles/llama.dir/models/llama.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/models/mamba.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/models/minicpm3.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/llama.dir/models/minimax-m2.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/llama.dir/models/mpt.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/llama.dir/models/nemotron-h.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/llama.dir/models/nemotron.cpp.o
+[ 32%] Building CXX object src/CMakeFiles/llama.dir/models/neo-bert.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/llama.dir/models/olmo.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/llama.dir/models/olmo2.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/llama.dir/models/olmoe.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/llama.dir/models/openai-moe-iswa.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/llama.dir/models/openelm.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/llama.dir/models/orion.cpp.o
+[ 34%] Building CXX object src/CMakeFiles/llama.dir/models/pangu-embedded.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/llama.dir/models/phi2.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/llama.dir/models/phi3.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/llama.dir/models/plamo.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/llama.dir/models/plamo2.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/llama.dir/models/plm.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/llama.dir/models/qwen.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/llama.dir/models/qwen2.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/llama.dir/models/qwen2moe.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/llama.dir/models/qwen2vl.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/llama.dir/models/qwen3.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/llama.dir/models/qwen3vl.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/llama.dir/models/qwen3vl-moe.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/llama.dir/models/qwen3moe.cpp.o
+[ 38%] Building CXX object src/CMakeFiles/llama.dir/models/refact.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/llama.dir/models/rwkv6-base.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/llama.dir/models/rwkv6.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/llama.dir/models/rwkv6qwen2.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/llama.dir/models/rwkv7-base.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/llama.dir/models/rwkv7.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/llama.dir/models/seed-oss.cpp.o
+[ 40%] Building CXX object src/CMakeFiles/llama.dir/models/smallthinker.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/llama.dir/models/smollm3.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/llama.dir/models/stablelm.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/llama.dir/models/starcoder.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/llama.dir/models/starcoder2.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/llama.dir/models/t5-dec.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/llama.dir/models/t5-enc.cpp.o
+[ 42%] Building CXX object src/CMakeFiles/llama.dir/models/wavtokenizer-dec.cpp.o
+[ 43%] Building CXX object src/CMakeFiles/llama.dir/models/xverse.cpp.o
+[ 43%] Building CXX object src/CMakeFiles/llama.dir/models/graph-context-mamba.cpp.o
+[ 43%] Linking CXX shared library ../bin/libllama.so
+[ 43%] Built target llama
+[ 43%] Building CXX object common/CMakeFiles/build_info.dir/build-info.cpp.o
+[ 43%] Built target build_info
+[ 43%] Building CXX object common/CMakeFiles/common.dir/arg.cpp.o
+[ 43%] Building CXX object common/CMakeFiles/common.dir/chat-parser.cpp.o
+[ 44%] Building CXX object common/CMakeFiles/common.dir/chat.cpp.o
+In file included from /home/udaya/llama.cpp/common/chat.cpp:9:
+In file included from /home/udaya/llama.cpp/common/../vendor/minja/chat-template.hpp:11:
+/home/udaya/llama.cpp/common/../vendor/minja/minja.hpp:956:10: warning: function 'do_render' could be declared with attribute 'noreturn' [-Wmissing-noreturn]
+  956 |     void do_render(std::ostringstream &, const std::shared_ptr<Context> &) const override {
+      |          ^
+/home/udaya/llama.cpp/common/../vendor/minja/minja.hpp:1234:11: warning: function 'do_evaluate' could be declared with attribute 'noreturn' [-Wmissing-noreturn]
+ 1234 |     Value do_evaluate(const std::shared_ptr<Context> &) const override {
+      |           ^
+/home/udaya/llama.cpp/common/../vendor/minja/minja.hpp:2736:84: warning: function 'operator()' could be declared with attribute 'noreturn' [-Wmissing-noreturn]
+ 2736 |   globals.set("raise_exception", simple_function("raise_exception", { "message" }, [](const std::shared_ptr<Context> &, Value & args) -> Value {
+      |                                                                                    ^
+3 warnings generated.
+[ 44%] Building CXX object common/CMakeFiles/common.dir/common.cpp.o
+[ 44%] Building CXX object common/CMakeFiles/common.dir/console.cpp.o
+[ 45%] Building CXX object common/CMakeFiles/common.dir/json-partial.cpp.o
+[ 45%] Building CXX object common/CMakeFiles/common.dir/json-schema-to-grammar.cpp.o
+[ 45%] Building CXX object common/CMakeFiles/common.dir/llguidance.cpp.o
+[ 45%] Building CXX object common/CMakeFiles/common.dir/log.cpp.o
+[ 46%] Building CXX object common/CMakeFiles/common.dir/ngram-cache.cpp.o
+[ 46%] Building CXX object common/CMakeFiles/common.dir/regex-partial.cpp.o
+[ 46%] Building CXX object common/CMakeFiles/common.dir/sampling.cpp.o
+[ 47%] Building CXX object common/CMakeFiles/common.dir/speculative.cpp.o
+[ 47%] Linking CXX static library libcommon.a
+[ 47%] Built target common
+[ 48%] Building CXX object tests/CMakeFiles/test-tokenizer-0.dir/test-tokenizer-0.cpp.o
+[ 48%] Linking CXX executable ../bin/test-tokenizer-0
+[ 48%] Built target test-tokenizer-0
+[ 48%] Building CXX object tests/CMakeFiles/test-sampling.dir/test-sampling.cpp.o
+[ 48%] Building CXX object tests/CMakeFiles/test-sampling.dir/get-model.cpp.o
+[ 49%] Linking CXX executable ../bin/test-sampling
+[ 49%] Built target test-sampling
+[ 49%] Building CXX object tests/CMakeFiles/test-grammar-parser.dir/test-grammar-parser.cpp.o
+[ 49%] Building CXX object tests/CMakeFiles/test-grammar-parser.dir/get-model.cpp.o
+[ 50%] Linking CXX executable ../bin/test-grammar-parser
+[ 50%] Built target test-grammar-parser
+[ 50%] Building CXX object tests/CMakeFiles/test-grammar-integration.dir/test-grammar-integration.cpp.o
+[ 51%] Building CXX object tests/CMakeFiles/test-grammar-integration.dir/get-model.cpp.o
+[ 51%] Linking CXX executable ../bin/test-grammar-integration
+[ 51%] Built target test-grammar-integration
+[ 52%] Building CXX object tests/CMakeFiles/test-llama-grammar.dir/test-llama-grammar.cpp.o
+[ 52%] Building CXX object tests/CMakeFiles/test-llama-grammar.dir/get-model.cpp.o
+[ 52%] Linking CXX executable ../bin/test-llama-grammar
+[ 52%] Built target test-llama-grammar
+[ 52%] Building CXX object tests/CMakeFiles/test-chat.dir/test-chat.cpp.o
+[ 52%] Building CXX object tests/CMakeFiles/test-chat.dir/get-model.cpp.o
+[ 53%] Linking CXX executable ../bin/test-chat
+[ 53%] Built target test-chat
+[ 53%] Building CXX object tests/CMakeFiles/test-json-schema-to-grammar.dir/test-json-schema-to-grammar.cpp.o
+[ 53%] Building CXX object tests/CMakeFiles/test-json-schema-to-grammar.dir/get-model.cpp.o
+[ 53%] Linking CXX executable ../bin/test-json-schema-to-grammar
+[ 53%] Built target test-json-schema-to-grammar
+[ 54%] Building CXX object tests/CMakeFiles/test-quantize-stats.dir/test-quantize-stats.cpp.o
+[ 54%] Linking CXX executable ../bin/test-quantize-stats
+[ 54%] Built target test-quantize-stats
+[ 55%] Building CXX object tests/CMakeFiles/test-gbnf-validator.dir/test-gbnf-validator.cpp.o
+[ 55%] Linking CXX executable ../bin/test-gbnf-validator
+[ 55%] Built target test-gbnf-validator
+[ 55%] Building CXX object tests/CMakeFiles/test-tokenizer-1-bpe.dir/test-tokenizer-1-bpe.cpp.o
+[ 56%] Linking CXX executable ../bin/test-tokenizer-1-bpe
+[ 56%] Built target test-tokenizer-1-bpe
+[ 56%] Building CXX object tests/CMakeFiles/test-tokenizer-1-spm.dir/test-tokenizer-1-spm.cpp.o
+[ 56%] Linking CXX executable ../bin/test-tokenizer-1-spm
+[ 56%] Built target test-tokenizer-1-spm
+[ 56%] Building CXX object tests/CMakeFiles/test-chat-parser.dir/test-chat-parser.cpp.o
+[ 56%] Building CXX object tests/CMakeFiles/test-chat-parser.dir/get-model.cpp.o
+[ 57%] Linking CXX executable ../bin/test-chat-parser
+[ 57%] Built target test-chat-parser
+[ 57%] Building CXX object tests/CMakeFiles/test-chat-template.dir/test-chat-template.cpp.o
+[ 57%] Building CXX object tests/CMakeFiles/test-chat-template.dir/get-model.cpp.o
+[ 57%] Linking CXX executable ../bin/test-chat-template
+[ 57%] Built target test-chat-template
+[ 57%] Building CXX object tests/CMakeFiles/test-json-partial.dir/test-json-partial.cpp.o
+[ 57%] Building CXX object tests/CMakeFiles/test-json-partial.dir/get-model.cpp.o
+[ 58%] Linking CXX executable ../bin/test-json-partial
+[ 58%] Built target test-json-partial
+[ 59%] Building CXX object tests/CMakeFiles/test-log.dir/test-log.cpp.o
+[ 59%] Building CXX object tests/CMakeFiles/test-log.dir/get-model.cpp.o
+[ 59%] Linking CXX executable ../bin/test-log
+[ 59%] Built target test-log
+[ 59%] Building CXX object tests/CMakeFiles/test-regex-partial.dir/test-regex-partial.cpp.o
+[ 60%] Building CXX object tests/CMakeFiles/test-regex-partial.dir/get-model.cpp.o
+[ 60%] Linking CXX executable ../bin/test-regex-partial
+[ 60%] Built target test-regex-partial
+[ 60%] Building CXX object tests/CMakeFiles/test-thread-safety.dir/test-thread-safety.cpp.o
+[ 60%] Building CXX object tests/CMakeFiles/test-thread-safety.dir/get-model.cpp.o
+[ 60%] Linking CXX executable ../bin/test-thread-safety
+[ 60%] Built target test-thread-safety
+[ 60%] Building CXX object tests/CMakeFiles/test-arg-parser.dir/test-arg-parser.cpp.o
+[ 60%] Building CXX object tests/CMakeFiles/test-arg-parser.dir/get-model.cpp.o
+[ 61%] Linking CXX executable ../bin/test-arg-parser
+[ 61%] Built target test-arg-parser
+[ 61%] Building CXX object tests/CMakeFiles/test-opt.dir/test-opt.cpp.o
+[ 61%] Building CXX object tests/CMakeFiles/test-opt.dir/get-model.cpp.o
+[ 62%] Linking CXX executable ../bin/test-opt
+[ 62%] Built target test-opt
+[ 62%] Building CXX object tests/CMakeFiles/test-gguf.dir/test-gguf.cpp.o
+[ 63%] Building CXX object tests/CMakeFiles/test-gguf.dir/get-model.cpp.o
+[ 63%] Linking CXX executable ../bin/test-gguf
+[ 63%] Built target test-gguf
+[ 63%] Building CXX object tests/CMakeFiles/test-backend-ops.dir/test-backend-ops.cpp.o
+[ 63%] Building CXX object tests/CMakeFiles/test-backend-ops.dir/get-model.cpp.o
+[ 63%] Linking CXX executable ../bin/test-backend-ops
+[ 63%] Built target test-backend-ops
+[ 63%] Building CXX object tests/CMakeFiles/test-model-load-cancel.dir/test-model-load-cancel.cpp.o
+[ 64%] Building CXX object tests/CMakeFiles/test-model-load-cancel.dir/get-model.cpp.o
+[ 64%] Linking CXX executable ../bin/test-model-load-cancel
+[ 64%] Built target test-model-load-cancel
+[ 64%] Building CXX object tests/CMakeFiles/test-autorelease.dir/test-autorelease.cpp.o
+[ 64%] Building CXX object tests/CMakeFiles/test-autorelease.dir/get-model.cpp.o
+[ 65%] Linking CXX executable ../bin/test-autorelease
+[ 65%] Built target test-autorelease
+[ 66%] Building CXX object tests/CMakeFiles/test-barrier.dir/test-barrier.cpp.o
+[ 66%] Building CXX object tests/CMakeFiles/test-barrier.dir/get-model.cpp.o
+[ 66%] Linking CXX executable ../bin/test-barrier
+[ 66%] Built target test-barrier
+[ 66%] Building CXX object tests/CMakeFiles/test-quantize-fns.dir/test-quantize-fns.cpp.o
+[ 66%] Building CXX object tests/CMakeFiles/test-quantize-fns.dir/get-model.cpp.o
+[ 67%] Linking CXX executable ../bin/test-quantize-fns
+[ 67%] Built target test-quantize-fns
+[ 67%] Building CXX object tests/CMakeFiles/test-quantize-perf.dir/test-quantize-perf.cpp.o
+[ 67%] Building CXX object tests/CMakeFiles/test-quantize-perf.dir/get-model.cpp.o
+[ 67%] Linking CXX executable ../bin/test-quantize-perf
+[ 67%] Built target test-quantize-perf
+[ 67%] Building CXX object tests/CMakeFiles/test-rope.dir/test-rope.cpp.o
+[ 67%] Building CXX object tests/CMakeFiles/test-rope.dir/get-model.cpp.o
+[ 68%] Linking CXX executable ../bin/test-rope
+[ 68%] Built target test-rope
+[ 68%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+[ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+[ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/clip.cpp.o
+[ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+[ 69%] Linking CXX shared library ../../bin/libmtmd.so
+[ 69%] Built target mtmd
+[ 69%] Building C object tests/CMakeFiles/test-mtmd-c-api.dir/test-mtmd-c-api.c.o
+[ 70%] Building CXX object tests/CMakeFiles/test-mtmd-c-api.dir/get-model.cpp.o
+[ 70%] Linking CXX executable ../bin/test-mtmd-c-api
+[ 70%] Built target test-mtmd-c-api
+[ 71%] Building C object tests/CMakeFiles/test-c.dir/test-c.c.o
+[ 71%] Linking C executable ../bin/test-c
+[ 71%] Built target test-c
+[ 71%] Building CXX object tests/CMakeFiles/test-alloc.dir/test-alloc.cpp.o
+[ 72%] Building CXX object tests/CMakeFiles/test-alloc.dir/get-model.cpp.o
+[ 72%] Linking CXX executable ../bin/test-alloc
+[ 72%] Built target test-alloc
+[ 73%] Building CXX object examples/batched/CMakeFiles/llama-batched.dir/batched.cpp.o
+[ 73%] Linking CXX executable ../../bin/llama-batched
+[ 73%] Built target llama-batched
+[ 74%] Building CXX object examples/embedding/CMakeFiles/llama-embedding.dir/embedding.cpp.o
+[ 74%] Linking CXX executable ../../bin/llama-embedding
+[ 74%] Built target llama-embedding
+[ 74%] Building CXX object examples/eval-callback/CMakeFiles/llama-eval-callback.dir/eval-callback.cpp.o
+[ 75%] Linking CXX executable ../../bin/llama-eval-callback
+[ 75%] Built target llama-eval-callback
+[ 75%] Building C object examples/gguf-hash/CMakeFiles/sha256.dir/deps/sha256/sha256.c.o
+[ 75%] Built target sha256
+[ 76%] Building C object examples/gguf-hash/CMakeFiles/xxhash.dir/deps/xxhash/xxhash.c.o
+[ 76%] Built target xxhash
+[ 77%] Building C object examples/gguf-hash/CMakeFiles/sha1.dir/deps/sha1/sha1.c.o
+[ 77%] Built target sha1
+[ 78%] Building CXX object examples/gguf-hash/CMakeFiles/llama-gguf-hash.dir/gguf-hash.cpp.o
+[ 78%] Linking CXX executable ../../bin/llama-gguf-hash
+[ 78%] Built target llama-gguf-hash
+[ 78%] Building CXX object examples/gguf/CMakeFiles/llama-gguf.dir/gguf.cpp.o
+[ 78%] Linking CXX executable ../../bin/llama-gguf
+[ 78%] Built target llama-gguf
+[ 79%] Building CXX object examples/lookahead/CMakeFiles/llama-lookahead.dir/lookahead.cpp.o
+[ 79%] Linking CXX executable ../../bin/llama-lookahead
+[ 79%] Built target llama-lookahead
+[ 79%] Building CXX object examples/lookup/CMakeFiles/llama-lookup.dir/lookup.cpp.o
+[ 79%] Linking CXX executable ../../bin/llama-lookup
+[ 79%] Built target llama-lookup
+[ 80%] Building CXX object examples/lookup/CMakeFiles/llama-lookup-create.dir/lookup-create.cpp.o
+[ 80%] Linking CXX executable ../../bin/llama-lookup-create
+[ 80%] Built target llama-lookup-create
+[ 80%] Building CXX object examples/lookup/CMakeFiles/llama-lookup-merge.dir/lookup-merge.cpp.o
+[ 81%] Linking CXX executable ../../bin/llama-lookup-merge
+[ 81%] Built target llama-lookup-merge
+[ 81%] Building CXX object examples/lookup/CMakeFiles/llama-lookup-stats.dir/lookup-stats.cpp.o
+[ 81%] Linking CXX executable ../../bin/llama-lookup-stats
+[ 81%] Built target llama-lookup-stats
+[ 82%] Building CXX object examples/parallel/CMakeFiles/llama-parallel.dir/parallel.cpp.o
+[ 82%] Linking CXX executable ../../bin/llama-parallel
+[ 82%] Built target llama-parallel
+[ 82%] Building CXX object examples/passkey/CMakeFiles/llama-passkey.dir/passkey.cpp.o
+[ 82%] Linking CXX executable ../../bin/llama-passkey
+[ 82%] Built target llama-passkey
+[ 82%] Building CXX object examples/retrieval/CMakeFiles/llama-retrieval.dir/retrieval.cpp.o
+[ 82%] Linking CXX executable ../../bin/llama-retrieval
+[ 82%] Built target llama-retrieval
+[ 83%] Building CXX object examples/save-load-state/CMakeFiles/llama-save-load-state.dir/save-load-state.cpp.o
+[ 83%] Linking CXX executable ../../bin/llama-save-load-state
+[ 83%] Built target llama-save-load-state
+[ 83%] Building CXX object examples/simple/CMakeFiles/llama-simple.dir/simple.cpp.o
+[ 84%] Linking CXX executable ../../bin/llama-simple
+[ 84%] Built target llama-simple
+[ 84%] Building CXX object examples/simple-chat/CMakeFiles/llama-simple-chat.dir/simple-chat.cpp.o
+[ 84%] Linking CXX executable ../../bin/llama-simple-chat
+[ 84%] Built target llama-simple-chat
+[ 84%] Building CXX object examples/speculative/CMakeFiles/llama-speculative.dir/speculative.cpp.o
+[ 85%] Linking CXX executable ../../bin/llama-speculative
+[ 85%] Built target llama-speculative
+[ 85%] Building CXX object examples/speculative-simple/CMakeFiles/llama-speculative-simple.dir/speculative-simple.cpp.o
+[ 85%] Linking CXX executable ../../bin/llama-speculative-simple
+[ 85%] Built target llama-speculative-simple
+[ 86%] Building CXX object examples/gen-docs/CMakeFiles/llama-gen-docs.dir/gen-docs.cpp.o
+[ 86%] Linking CXX executable ../../bin/llama-gen-docs
+[ 86%] Built target llama-gen-docs
+[ 86%] Building CXX object examples/training/CMakeFiles/llama-finetune.dir/finetune.cpp.o
+[ 87%] Linking CXX executable ../../bin/llama-finetune
+[ 87%] Built target llama-finetune
+[ 87%] Building CXX object examples/diffusion/CMakeFiles/llama-diffusion-cli.dir/diffusion-cli.cpp.o
+[ 87%] Linking CXX executable ../../bin/llama-diffusion-cli
+[ 87%] Built target llama-diffusion-cli
+[ 87%] Building CXX object examples/model-conversion/CMakeFiles/llama-logits.dir/logits.cpp.o
+[ 87%] Linking CXX executable ../../bin/llama-logits
+[ 87%] Built target llama-logits
+[ 87%] Building CXX object examples/convert-llama2c-to-ggml/CMakeFiles/llama-convert-llama2c-to-ggml.dir/convert-llama2c-to-ggml.cpp.o
+[ 87%] Linking CXX executable ../../bin/llama-convert-llama2c-to-ggml
+[ 87%] Built target llama-convert-llama2c-to-ggml
+[ 88%] Building CXX object pocs/vdot/CMakeFiles/llama-vdot.dir/vdot.cpp.o
+[ 88%] Linking CXX executable ../../bin/llama-vdot
+[ 88%] Built target llama-vdot
+[ 88%] Building CXX object pocs/vdot/CMakeFiles/llama-q8dot.dir/q8dot.cpp.o
+[ 89%] Linking CXX executable ../../bin/llama-q8dot
+[ 89%] Built target llama-q8dot
+[ 89%] Building CXX object tools/batched-bench/CMakeFiles/llama-batched-bench.dir/batched-bench.cpp.o
+[ 89%] Linking CXX executable ../../bin/llama-batched-bench
+[ 89%] Built target llama-batched-bench
+[ 89%] Building CXX object tools/gguf-split/CMakeFiles/llama-gguf-split.dir/gguf-split.cpp.o
+[ 90%] Linking CXX executable ../../bin/llama-gguf-split
+[ 90%] Built target llama-gguf-split
+[ 90%] Building CXX object tools/imatrix/CMakeFiles/llama-imatrix.dir/imatrix.cpp.o
+[ 90%] Linking CXX executable ../../bin/llama-imatrix
+[ 90%] Built target llama-imatrix
+[ 91%] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/llama-bench.cpp.o
+[ 91%] Linking CXX executable ../../bin/llama-bench
+[ 91%] Built target llama-bench
+[ 91%] Building CXX object tools/main/CMakeFiles/llama-cli.dir/main.cpp.o
+[ 92%] Linking CXX executable ../../bin/llama-cli
+[ 92%] Built target llama-cli
+[ 93%] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity.dir/perplexity.cpp.o
+[ 93%] Linking CXX executable ../../bin/llama-perplexity
+[ 93%] Built target llama-perplexity
+[ 93%] Building CXX object tools/quantize/CMakeFiles/llama-quantize.dir/quantize.cpp.o
+[ 93%] Linking CXX executable ../../bin/llama-quantize
+[ 93%] Built target llama-quantize
+[ 93%] Generating loading.html.hpp
+[ 93%] Generating index.html.gz.hpp
+[ 94%] Building CXX object tools/server/CMakeFiles/llama-server.dir/server.cpp.o
+[ 94%] Linking CXX executable ../../bin/llama-server
+[ 94%] Built target llama-server
+[ 95%] Building CXX object tools/run/CMakeFiles/llama-run.dir/run.cpp.o
+[ 95%] Building CXX object tools/run/CMakeFiles/llama-run.dir/linenoise.cpp/linenoise.cpp.o
+[ 95%] Linking CXX executable ../../bin/llama-run
+[ 95%] Built target llama-run
+[ 96%] Building CXX object tools/tokenize/CMakeFiles/llama-tokenize.dir/tokenize.cpp.o
+[ 96%] Linking CXX executable ../../bin/llama-tokenize
+[ 96%] Built target llama-tokenize
+[ 96%] Building CXX object tools/tts/CMakeFiles/llama-tts.dir/tts.cpp.o
+[ 96%] Linking CXX executable ../../bin/llama-tts
+[ 96%] Built target llama-tts
+[ 96%] Building CXX object tools/mtmd/CMakeFiles/llama-llava-cli.dir/deprecation-warning.cpp.o
+[ 97%] Linking CXX executable ../../bin/llama-llava-cli
+[ 97%] Built target llama-llava-cli
+[ 97%] Building CXX object tools/mtmd/CMakeFiles/llama-gemma3-cli.dir/deprecation-warning.cpp.o
+[ 97%] Linking CXX executable ../../bin/llama-gemma3-cli
+[ 97%] Built target llama-gemma3-cli
+[ 97%] Building CXX object tools/mtmd/CMakeFiles/llama-minicpmv-cli.dir/deprecation-warning.cpp.o
+[ 98%] Linking CXX executable ../../bin/llama-minicpmv-cli
+[ 98%] Built target llama-minicpmv-cli
+[ 98%] Building CXX object tools/mtmd/CMakeFiles/llama-qwen2vl-cli.dir/deprecation-warning.cpp.o
+[ 99%] Linking CXX executable ../../bin/llama-qwen2vl-cli
+[ 99%] Built target llama-qwen2vl-cli
+[ 99%] Building CXX object tools/mtmd/CMakeFiles/llama-mtmd-cli.dir/mtmd-cli.cpp.o
+[ 99%] Linking CXX executable ../../bin/llama-mtmd-cli
+[ 99%] Built target llama-mtmd-cli
+[100%] Building CXX object tools/cvector-generator/CMakeFiles/llama-cvector-generator.dir/cvector-generator.cpp.o
+[100%] Linking CXX executable ../../bin/llama-cvector-generator
+[100%] Built target llama-cvector-generator
+[100%] Building CXX object tools/export-lora/CMakeFiles/llama-export-lora.dir/export-lora.cpp.o
+[100%] Linking CXX executable ../../bin/llama-export-lora
+[100%] Built target llama-export-lora
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ EVENTS='fp_arith_inst_retired.scalar_single,fp_arith_inst_retired.scalar_double,fp_arith_inst_retired.128b_packed_single,fp_arith_inst_retired.128b_packed_double,fp_arith_inst_retired.vector,mem_load_retired.l1_hit,mem_load_retired.l1_miss,mem_load_retired.l2_hit,mem_load_retired.l3_hit,mem_load_retired.l3_miss,L1-dcache-loads,L1-dcache-load-misses,cycles,instructions' && sudo perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 1
+[sudo: authenticate] Password: 
+./build/bin/llama-bench: error while loading shared libraries: libsvml.so: cannot open shared object file: No such file or directory
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ ldd ./build/bin/llama-bench | grep svml
+	libsvml.so => /opt/intel/oneapi/compiler/2025.3/lib/libsvml.so (0x000072865ea00000)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ export LD_LIBRARY_PATH=/opt/intel/oneapi/compiler/2025.3/lib:$LD_LIBRARY_PATH
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 1
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |       1 |           tg256 |         15.97 ± 0.08 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,101,094,331
+  scalar_double  : 110,789,614
+  p128_single    : 1,561,109,842
+  p128_double    : 10
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,709,564,590
+  l1_loads       : 128,764,346,058
+  l1_load_misses : 15,234,194,965
+  l3_miss        : 1,193,978,897
+  cycles         : 206,397,352,042
+  instructions   : 260,449,633,447
+
+Wallclock time (seconds): 80.427298262
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 76,414,649,408 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,294,581,693
+  FLOPs (assume FMA counts as 2) : 979,377,279,441
+  GFLOPS (1-op/inst) : 6.096 GFLOPS
+  GFLOPS (FMA=2)     : 12.177 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 6.41624 FLOP/byte
+  OI (FMA=2)     : 12.8166 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 2
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |       2 |           tg256 |         23.06 ± 0.22 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,098,469,968
+  scalar_double  : 111,457,359
+  p128_single    : 1,561,730,605
+  p128_double    : 10
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,711,917,290
+  l1_loads       : 130,316,762,409
+  l1_load_misses : 15,433,366,055
+  l3_miss        : 1,211,119,240
+  cycles         : 285,703,582,035
+  instructions   : 265,409,975,797
+
+Wallclock time (seconds): 55.760547598
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 77,511,631,360 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,304,518,927
+  FLOPs (assume FMA counts as 2) : 979,399,110,527
+  GFLOPS (1-op/inst) : 8.793 GFLOPS
+  GFLOPS (FMA=2)     : 17.564 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 6.32556 FLOP/byte
+  OI (FMA=2)     : 12.6355 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 4
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |       4 |           tg256 |         26.04 ± 0.42 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,101,576,824
+  scalar_double  : 112,927,980
+  p128_single    : 1,560,261,136
+  p128_double    : 79
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,663,449,116
+  l1_loads       : 133,914,795,909
+  l1_load_misses : 15,717,337,157
+  l3_miss        : 1,241,888,700
+  cycles         : 502,397,189,235
+  instructions   : 277,361,372,286
+
+Wallclock time (seconds): 49.4115134
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 79,480,876,800 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,109,345,970
+  FLOPs (assume FMA counts as 2) : 979,004,187,136
+  GFLOPS (1-op/inst) : 9.919 GFLOPS
+  GFLOPS (FMA=2)     : 19.813 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 6.16638 FLOP/byte
+  OI (FMA=2)     : 12.3175 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 8
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |       8 |           tg256 |         12.94 ± 0.69 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,102,773,521
+  scalar_double  : 115,950,288
+  p128_single    : 1,562,323,138
+  p128_double    : 77
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,683,678,748
+  l1_loads       : 221,422,872,464
+  l1_load_misses : 17,132,171,577
+  l3_miss        : 1,457,910,142
+  cycles         : 1,028,638,776,022
+  instructions   : 618,619,655,341
+
+Wallclock time (seconds): 99.452185208
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 93,306,249,088 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,202,731,507
+  FLOPs (assume FMA counts as 2) : 979,186,739,205
+  GFLOPS (1-op/inst) : 4.929 GFLOPS
+  GFLOPS (FMA=2)     : 9.846 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 5.2537 FLOP/byte
+  OI (FMA=2)     : 10.4943 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 12
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |      12 |           tg256 |          8.99 ± 0.75 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,157,759,270
+  scalar_double  : 118,990,080
+  p128_single    : 1,562,109,854
+  p128_double    : 79
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,529,162,467
+  l1_loads       : 288,731,231,360
+  l1_load_misses : 18,738,865,390
+  l3_miss        : 1,620,138,546
+  cycles         : 1,474,653,219,484
+  instructions   : 878,110,711,112
+
+Wallclock time (seconds): 143.570225432
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 103,688,866,944 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 489,641,838,792
+  FLOPs (assume FMA counts as 2) : 978,006,928,234
+  GFLOPS (1-op/inst) : 3.410 GFLOPS
+  GFLOPS (FMA=2)     : 6.812 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 4.72222 FLOP/byte
+  OI (FMA=2)     : 9.43213 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 16
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |      16 |           tg256 |          8.33 ± 0.17 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,103,176,343
+  scalar_double  : 121,377,353
+  p128_single    : 1,561,613,896
+  p128_double    : 77
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,774,951,804
+  l1_loads       : 308,515,491,125
+  l1_load_misses : 20,124,788,872
+  l3_miss        : 1,654,811,559
+  cycles         : 1,587,567,583,268
+  instructions   : 955,454,351,677
+
+Wallclock time (seconds): 154.105235969
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 105,907,939,776 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,570,816,650
+  FLOPs (assume FMA counts as 2) : 979,917,079,604
+  GFLOPS (1-op/inst) : 3.183 GFLOPS
+  GFLOPS (FMA=2)     : 6.359 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 4.63205 FLOP/byte
+  OI (FMA=2)     : 9.25254 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 20
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |      20 |           tg256 |          7.74 ± 0.61 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,214,264,055
+  scalar_double  : 124,522,872
+  p128_single    : 1,560,783,681
+  p128_double    : 77
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,756,008,878
+  l1_loads       : 335,962,462,321
+  l1_load_misses : 22,435,500,385
+  l3_miss        : 1,667,109,371
+  cycles         : 1,692,339,961,833
+  instructions   : 1,065,438,864,868
+
+Wallclock time (seconds): 166.714023291
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 106,694,999,744 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,605,957,317
+  FLOPs (assume FMA counts as 2) : 979,873,127,707
+  GFLOPS (1-op/inst) : 2.943 GFLOPS
+  GFLOPS (FMA=2)     : 5.878 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 4.59821 FLOP/byte
+  OI (FMA=2)     : 9.18387 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 24
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |      24 |           tg256 |          6.53 ± 0.55 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,316,084,253
+  scalar_double  : 126,963,041
+  p128_single    : 1,560,563,260
+  p128_double    : 76
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,644,113,437
+  l1_loads       : 388,460,222,356
+  l1_load_misses : 25,537,154,839
+  l3_miss        : 1,765,943,710
+  cycles         : 2,005,439,126,004
+  instructions   : 1,269,790,932,380
+
+Wallclock time (seconds): 197.761019111
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 113,020,397,440 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,261,754,234
+  FLOPs (assume FMA counts as 2) : 979,080,461,174
+  GFLOPS (1-op/inst) : 2.479 GFLOPS
+  GFLOPS (FMA=2)     : 4.951 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 4.33782 FLOP/byte
+  OI (FMA=2)     : 8.66287 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 28
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |      28 |           tg256 |          5.00 ± 0.46 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,255,162,214
+  scalar_double  : 129,790,039
+  p128_single    : 1,559,144,110
+  p128_double    : 77
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,453,630,016
+  l1_loads       : 492,629,176,945
+  l1_load_misses : 30,446,109,306
+  l3_miss        : 1,963,600,612
+  cycles         : 2,608,103,151,208
+  instructions   : 1,674,865,103,649
+
+Wallclock time (seconds): 258.558526658
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 125,670,439,168 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 489,436,048,911
+  FLOPs (assume FMA counts as 2) : 977,487,145,569
+  GFLOPS (1-op/inst) : 1.893 GFLOPS
+  GFLOPS (FMA=2)     : 3.781 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 3.8946 FLOP/byte
+  OI (FMA=2)     : 7.77818 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ sudo env "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" perf stat -e "$EVENTS" -o perf_full_run.txt -- ./build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 32
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| gpt2 0.4B F16                  | 679.38 MiB |   354.82 M | BLAS       |      32 |           tg256 |          4.48 ± 0.18 |
+
+build: aa374175c (6969)
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 compute_oi_from_perf.py perf_full_run.txt
+Parsed perf counts (zeros mean event not present or zero):
+  scalar_single  : 1,200,701,424
+  scalar_double  : 132,593,190
+  p128_single    : 1,561,172,370
+  p128_double    : 79
+  p256_single    : 0
+  p256_double    : 0
+  vector         : 120,685,581,478
+  l1_loads       : 542,543,066,331
+  l1_load_misses : 33,777,625,880
+  l3_miss        : 2,040,125,222
+  cycles         : 2,897,384,066,910
+  instructions   : 1,869,012,528,708
+
+Wallclock time (seconds): 286.829475243
+Bytes estimate source: L3_misses
+Bytes transferred estimate : 130,568,014,208 bytes
+
+FLOP estimates:
+  FLOPs (assume 1 FP-op per lane) : 490,320,310,164
+  FLOPs (assume FMA counts as 2) : 979,307,325,714
+  GFLOPS (1-op/inst) : 1.709 GFLOPS
+  GFLOPS (FMA=2)     : 3.414 GFLOPS
+
+Operation Intensity (FLOP / byte):
+  OI (1-op/inst) : 3.75529 FLOP/byte
+  OI (FMA=2)     : 7.50036 FLOP/byte
+
+Notes:
+ - The script prefers mem_load_retired.l3_miss for bytes; if missing it uses L1-dcache-load-misses.
+ - 'vector' event is ambiguous; script uses 4 lanes as fallback for vector events. Edit if you know vector width.
+
+
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ python3 thread_scaling_analysis.py 
+/home/udaya/llama.cpp/thread_scaling_analysis.py:134: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+
+======================================================================
+THREAD SCALING ANALYSIS - TASK 8
+======================================================================
+
+System Specifications:
+  Peak Memory Bandwidth: 14.15 GB/s
+  Peak Compute Performance: 198.4 GFLOPS
+  Ridge Point (OI): 14.021 FLOPs/Byte
+
+----------------------------------------------------------------------
+Threads    GFLOPS       Speedup      Efficiency   OI          
+----------------------------------------------------------------------
+1          12.18        1.00         100.00      % 12.817      
+2          17.56        1.44         72.12       % 12.636      
+4          19.81        1.63         40.68       % 12.317      
+8          9.85         0.81         10.11       % 10.494      
+12         6.81         0.56         4.66        % 9.432       
+16         6.36         0.52         3.26        % 9.253       
+20         5.88         0.48         2.41        % 9.184       
+24         4.95         0.41         1.69        % 8.663       
+28         3.78         0.31         1.11        % 7.778       
+32         3.41         0.28         0.88        % 7.500       
+----------------------------------------------------------------------
+
+======================================================================
+SCALING SUMMARY
+======================================================================
+Maximum Threads Tested: 32
+Maximum Speedup Achieved: 0.28x
+Final Parallel Efficiency: 0.88%
+Peak Compute Utilization: 1.72%
+
+Bottleneck Analysis:
+  Average OI: 10.007 FLOPs/Byte
+  Classification: Memory-Bound (OI < Ridge Point)
+  Recommendation: Performance limited by memory bandwidth
+
+======================================================================
+KEY OBSERVATIONS
+======================================================================
+1. Scaling Behavior: Poor - Significant scaling bottlenecks
+2. As threads increase, we observe:
+   - Low utilization (1.7%) of peak compute
+   - Significant efficiency drop (99.1%) due to overhead
+
+3. MKL Optimization Impact:
+   - Intel MKL provides optimized BLAS routines
+   - Thread scaling benefits from MKL's parallel implementation
+   - Performance gains plateau as system resources saturate
+
+======================================================================
+(venv) udaya@udaya-OptiPlex-3040:~/llama.cpp$ 
+

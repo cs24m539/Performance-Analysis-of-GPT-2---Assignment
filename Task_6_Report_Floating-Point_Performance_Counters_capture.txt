@@ -1,0 +1,34 @@
+floating point
+fp_arith_inst_retired.scalar_single
+[Counts once for most SIMD scalar computational single precision floating-point instructions retired. Counts twice for DPP and FM(N)ADD/SUB instructions retired. Unit: cpu]
+
+fp_arith_inst_retired.scalar_double
+[Counts once for most SIMD scalar computational double precision floating-point instructions retired. Counts twice for DPP and FM(N)ADD/SUB instructions retired. Unit: cpu]
+
+fp_arith_inst_retired.128b_packed_single
+[Counts once for most SIMD 128-bit packed computational single precision floating-point instruction retired. Counts twice for DPP and FM(N)ADD/SUB instructions retired. Unit: cpu]
+
+fp_arith_inst_retired.128b_packed_double
+[Counts once for most SIMD 128-bit packed computational double precision floating-point instructions retired. Counts twice for DPP and FM(N)ADD/SUB instructions retired. Unit: cpu]
+
+fp_arith_inst_retired.vector
+[Number of any Vector retired FP arithmetic instructions. Unit: cpu]
+
+cache:
+mem_load_retired.l1_hit
+[Retired load instructions with L1 cache hits as data sources Supports address when precise (Precise event). Unit: cpu]
+
+mem_load_retired.l1_miss
+[Retired load instructions missed L1 cache as data sources Supports address when precise (Precise event). Unit: cpu]
+
+mem_load_retired.l2_hit
+[Retired load instructions with L2 cache hits as data sources Supports address when precise (Precise event). Unit: cpu]
+
+mem_load_retired.l3_hit
+[Retired load instructions with L3 cache hits as data sources Supports address when precise (Precise event). Unit: cpu]
+
+mem_load_retired.l3_miss
+[Retired load instructions missed L3 cache as data sources Supports address when precise (Precise event). Unit: cpu]
+
+cycle_activity.cycles_mem_any
+[Cycles while memory subsystem has an outstanding load. Unit: cpu]

@@ -1,0 +1,26 @@
+# started on Wed Nov 12 21:17:10 2025
+
+
+ Performance counter stats for './build/bin/llama-bench -m ./gpt2-medium.gguf -p 0 -n 256 -t 20':
+
+     1,214,264,055      fp_arith_inst_retired.scalar_single                                        (57.14%)
+       124,522,872      fp_arith_inst_retired.scalar_double                                        (64.28%)
+     1,560,783,681      fp_arith_inst_retired.128b_packed_single                                        (64.28%)
+                77      fp_arith_inst_retired.128b_packed_double                                        (64.28%)
+   120,756,008,878      fp_arith_inst_retired.vector                                            (64.28%)
+   285,047,411,352      mem_load_retired.l1_hit                                                 (64.28%)
+     6,806,060,303      mem_load_retired.l1_miss                                                (64.29%)
+     4,319,290,506      mem_load_retired.l2_hit                                                 (64.29%)
+       662,588,201      mem_load_retired.l3_hit                                                 (57.15%)
+     1,667,109,371      mem_load_retired.l3_miss                                                (28.57%)
+   335,962,462,321      L1-dcache-loads                                                         (28.57%)
+    22,435,500,385      L1-dcache-load-misses            #    6.68% of all L1-dcache accesses   (35.71%)
+ 1,692,339,961,833      cycles                                                                  (42.86%)
+ 1,065,438,864,868      instructions                     #    0.63  insn per cycle              (50.00%)
+
+     166.714023291 seconds time elapsed
+
+     338.478766000 seconds user
+     322.066475000 seconds sys
+
+

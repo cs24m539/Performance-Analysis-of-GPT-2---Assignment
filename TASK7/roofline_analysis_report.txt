@@ -1,0 +1,27 @@
+======================================================================
+ROOFLINE ANALYSIS REPORT - CS6886W Assignment 2
+======================================================================
+
+System Specifications:
+  Peak Memory Bandwidth:    14.15 GB/s
+  Peak Compute Performance: 198.4 GFLOPS
+  Ridge Point:              14.021 FLOPs/Byte
+
+Naive (Task 3):
+  Operation Intensity:  59.555 FLOPs/Byte
+  Performance:          1.28 GFLOPS
+  Region:               Compute-Bound
+  Efficiency:           0.65%
+
+Default (Task 4):
+  Operation Intensity:  9.262 FLOPs/Byte
+  Performance:          11.93 GFLOPS
+  Region:               Memory-Bound
+  Efficiency:           6.01%
+
+OpenBLAS (Task 5):
+  Operation Intensity:  12.709 FLOPs/Byte
+  Performance:          12.28 GFLOPS
+  Region:               Memory-Bound
+  Efficiency:           6.19%
+
